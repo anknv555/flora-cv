@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[ИМЯ ФАМИЛИЯ] — [РОЛЬ] · Flora CV</title>
+<meta name="description" content="Портфолио [ИМЯ ФАМИЛИЯ]. От первых прототипов до AI-аэропоники. Навыки, опыт, проекты и контакты.">
+<meta property="og:title" content="[ИМЯ ФАМИЛИЯ] — [РОЛЬ]">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:description" content="Как растут продукты и карьера. Интерактивное резюме в четырёх фазах.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8'/%3E%3Cpath d='M16 27Q16 10 5 10Q5 21 16 19Q28 18 27 5Q15 6 16 19' fill='%23b6ff00' stroke='%23b6ff00' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<style>
+:root{color-scheme:dark;--accent:#6c2bff;--lime:#b6ff00;--cyan:#00e5ff;--edge:#4d4d4d;--link:#c6c6c6;--serif:"Times New Roman",Times,serif;--pad:clamp(24px,7vw,144px);--rim:clamp(22px,4.2vw,90px)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:#000;color:white;font:400 1rem/1.5 "Space Grotesk",Inter,Arial,sans-serif;overflow-x:clip}
+::selection{background:var(--accent);color:white}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0}
+button,summary{cursor:pointer}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--lime);outline-offset:5px}
+svg{display:block;flex-shrink:0}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.ghost,.panel{background:rgba(0,0,0,.24);border:1px solid var(--edge);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.ghost,.cta{border-radius:500px;display:inline-flex;align-items:center;justify-content:center}
+.panel{border-radius:22px;padding:clamp(21px,2.1vw,38px);transition:transform .35s ease-out,border-color .3s,filter .35s,opacity .35s}
+a,button,.ico{transition:color .25s ease-out,background-color .3s ease-out,transform .3s ease-out,border-color .25s}
+.skip{position:fixed;top:-100px;left:2rem;z-index:20;padding:1rem;background:black}
+.skip:focus{top:12px}
+#progress{position:fixed;top:0;left:0;z-index:15;width:100%;height:2px;transform-origin:left;transform:scaleX(0);background:var(--lime)}
+#scene{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+#scene canvas,#fallback{width:100%;height:100%;position:absolute;inset:0;transition:opacity .85s}
+#fallback{height:auto;inset:auto;top:44%;left:75%;width:min(46vw,73vh);transform:translate(-50%,-34%);overflow:visible}
+#scene{mask-image:linear-gradient(black 74%,transparent 99%)}
+@media(max-width:700px),(max-aspect-ratio:4/5){#scene{mask-image:linear-gradient(black 42%,transparent 62%)}}
+#scene canvas,.live #fallback{opacity:0}
+.live canvas{opacity:1!important}
+#cursor{display:none}
+@media(pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference) and (min-width:801px){
+#cursor{display:block;position:fixed;z-index:30;top:-14px;left:-14px;width:28px;height:28px;border:1px solid #e3dcff88;box-shadow:0 0 14px #beb0ff33,inset 0 0 14px #beb0ff2b;border-radius:100%;pointer-events:none;opacity:0;transition:opacity .3s,scale .25s;transform-origin:center}
+}
+header,.bottom{position:absolute;left:var(--rim);right:var(--rim);display:flex;align-items:center;justify-content:space-between;z-index:3}
+header{top:clamp(22px,4vh,52px)}
+.logo,.tools,.phases,.cue,.eyebrow,.footlinks{display:flex;align-items:center}
+.logo{gap:11px;font-size:1.5rem;font-weight:600;letter-spacing:-.06em;line-height:1}
+.logo sup{font-size:.65rem;letter-spacing:.03em;font-weight:500;align-self:flex-start;margin:5px 0 0 -7px}
+.tools{gap:12px}
+nav{height:48px;padding:0 5px}
+nav a{font-size:.94rem;padding:11px 22px}
+nav i{height:15px;width:1px;background:var(--edge)}
+nav a:hover,.footlinks a:hover,.cue:hover{color:var(--lime)}
+#sound{height:48px;width:48px;gap:3px}
+#sound i{display:block;width:1.5px;height:var(--h,6px);background:currentColor;border-radius:4px}
+#sound:hover,.ghost:hover{border-color:#898989}
+#sound[aria-pressed=true]{color:var(--lime)}
+#sound[aria-pressed=true] i{animation:wave .65s infinite alternate ease-in-out}
+#sound i:nth-child(even){animation-delay:-.43s}
+@keyframes wave{to{transform:scaleY(.28)}}
+#home{height:100vh;height:100svh;min-height:630px;display:flex;align-items:center;padding:0 var(--pad);position:relative;isolation:isolate}
+.hero{position:relative;z-index:1;margin-top:1.5vh}
+.hero a{pointer-events:auto}
+.eyebrow,.cue,.kicker{font-family:"Space Grotesk",Inter,Arial,sans-serif;font-size:.78rem;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.eyebrow{gap:14px;margin-bottom:clamp(22px,3.8vh,44px)}
+.dot{width:7px;height:7px;border-radius:100%;background:var(--lime);box-shadow:0 0 12px #b6ff0077}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.05em;line-height:1.02;text-wrap:balance}
+.headline{display:block;font-size:clamp(3.2rem,min(5.24vw,9.3vh),8.8rem)}
+.headline>span,.headline em{display:block;white-space:nowrap}
+em{color:#d5c6ff;font-weight:400}
+.role{font-size:clamp(.95rem,1.15vw,1.2rem);color:var(--link);margin:clamp(21px,3.2vh,38px) 0 clamp(28px,4.8vh,56px);letter-spacing:.07em}
+.cta{gap:14px;min-height:56px;padding:0 28px;background:var(--accent);color:#fff;font-size:.95rem;font-weight:500}
+.cta:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--accent),white 10%)}
+.cta:hover svg{transform:rotate(-12deg)}
+.cta:active{transform:scale(.97)}
+.cta .ico{width:21px;height:21px}
+.bottom{bottom:clamp(24px,4.7vh,65px)}
+.cue{gap:14px;color:#d0d0d0;font-size:.72rem;letter-spacing:.16em;min-height:44px}
+.mouse{width:18px;height:27px;border:1px solid #aaa;border-radius:12px;display:grid;justify-content:center;padding-top:5px}
+.mouse:after{content:"";width:2px;height:5px;background:white;border-radius:3px;animation:wheel 2.2s ease-in-out infinite}
+@keyframes wheel{50%{transform:translateY(7px);opacity:.2}}
+.phases{gap:18px;font-size:.875rem;color:var(--link)}
+#stages{padding:4px;gap:3px}
+#stages button{height:42px;width:42px;border-radius:50%;display:grid;place-items:center;color:#bbb}
+#stages button:hover{color:white;transform:translateY(-2px)}
+#stages button[aria-pressed=true]{color:var(--lime);background:#ffffff14}
+#stages .ico{width:22px;height:22px}
+.hit{position:absolute;inset:12% 0 14% 52%;cursor:grab;touch-action:pan-y}
+.hit:active{cursor:grabbing}
+#scene:not(.live)~main .hit{display:none}
+@media(min-width:701px) and (max-width:1120px) and (min-aspect-ratio:4/5){
+ #about .prose{max-width:49vw}
+}
+.section{position:relative;padding:clamp(90px,14vh,185px) var(--pad);min-height:92svh;display:flex;flex-direction:column;justify-content:center}
+.wrap{width:100%;max-width:1512px;margin:auto}
+.kicker{color:var(--link);display:flex;align-items:center;gap:15px;margin-bottom:1.8rem}
+.kicker:before{content:"";width:30px;height:1px;background:var(--lime)}
+h2{font-size:clamp(3rem,5.5vw,7.8rem);margin-bottom:2.6rem;max-width:18em}
+.word{display:inline-block}
+.prose,.panel p,dialog p{font:400 1.16rem/1.88 Georgia,var(--serif);color:#d1d1d1}
+.prose{font-size:clamp(1.25rem,1.55vw,1.7rem);max-width:44em;margin-bottom:2.4rem}
+#about .prose{max-width:25em}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+.facts{max-width:780px}
+.facts .panel{border-radius:60px 60px 60px 10px;padding:24px 28px}
+.facts strong{display:block;font-size:1.15rem;font-weight:500}
+.facts span,.meta,.label{color:var(--link);font-size:.875rem}
+.tech .ico{width:34px;height:34px;stroke-width:1.05;color:#d5c6ff;margin-bottom:2rem}
+.tech .panel:hover{transform:translateY(-5px);border-color:#888}
+.tech .panel:hover .ico{color:var(--cyan)}
+h3{font-size:clamp(1.25rem,1.65vw,2rem);font-weight:500;letter-spacing:-.035em;line-height:1.25;margin-bottom:.75rem}
+.panel p{font-size:1.075rem}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:34px 7vw;max-width:970px}
+.skill{display:grid;grid-template-columns:1fr auto;gap:10px;font-size:1.05rem}
+.skill span{color:var(--link);font-variant-numeric:tabular-nums}
+meter{width:100%;height:5px;border:none;border-radius:8px;grid-column:span 2;background:#262626;appearance:none;--fill:var(--lime)}
+.skill:nth-child(even) meter{--fill:var(--cyan)}
+meter::-webkit-meter-bar{height:5px;border:0;border-radius:8px;background:#262626}
+meter::-webkit-meter-optimum-value{background:var(--fill);border-radius:8px}
+meter::-moz-meter-bar{background:var(--fill);border-radius:8px}
+.timeline{position:relative;max-width:860px;margin:0;padding:0 0 0 46px;list-style:none;display:grid;gap:20px}
+.timeline:before,.timeline:after{content:"";width:1px;background:var(--edge);position:absolute;top:0;bottom:0;left:8px}
+.timeline:after{background:var(--lime);transform-origin:top;transform:scaleY(var(--growth,1))}
+.timeline li{position:relative}
+.timeline li:before{content:"";position:absolute;left:-45px;top:39px;background:black;border:1px solid var(--lime);width:12px;height:12px;border-radius:50% 0;z-index:1}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.meta span{display:inline-flex;gap:10px;align-items:center;color:#ddd}
+.meta svg{color:var(--lime)}
+.project{text-align:left;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:stretch}
+.art{width:100%;height:auto;aspect-ratio:1.2;overflow:visible;transition:transform .85s cubic-bezier(.16,1,.3,1)}
+.project h3{margin:1rem 0 .45rem}
+.project .label{margin-bottom:1.2rem}
+.details{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--edge);padding-top:1rem;margin-top:auto}
+.details:after{content:"+";font-size:1.5rem;line-height:1}
+@media(hover:hover){
+.projects:has(.project:hover) .project:not(:hover){opacity:.54;filter:blur(1.5px);transform:scale(.975)}
+.project:hover,.project:focus-visible{transform:scale(1.025);border-color:#aaa}
+.project:hover .art,.project:focus-visible .art{transform:scale(1.13) rotate(12deg)}
+.project .details{opacity:.78;transform:translateY(4px);transition:.35s}
+.project:is(:hover,:focus-visible) .details{opacity:1;transform:none}
+}
+dialog{background:#050505;color:#fff;padding:clamp(24px,4vw,60px);border:1px solid var(--edge);border-radius:28px;width:min(92vw,660px)}
+dialog::backdrop{background:#000b;backdrop-filter:blur(10px)}
+dialog h2{font-size:clamp(2.5rem,5vw,4.5rem);margin:2rem 0 1.5rem}
+dialog .ghost{padding:12px 25px;margin-top:2rem}
+html:has(dialog[open]){overflow:hidden}
+.contact{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:8vw}
+.contact h2{max-width:9em}
+.email{font-size:1.25rem;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+form{display:grid;gap:24px}
+form label{display:grid;gap:6px;color:var(--link);font-size:.94rem}
+input,textarea{width:100%;background:transparent;padding:10px 0 16px;border-bottom:1px solid var(--edge);font-size:1.12rem;color:#fff}
+textarea{resize:vertical;min-height:110px}
+input:focus,textarea:focus{outline:none;border-color:var(--lime)}
+form button{justify-self:start}
+#status{min-height:3em;font-size:.94rem;color:var(--link)}
+footer{position:relative;display:flex;gap:24px;align-items:center;justify-content:space-between;padding:34px 0;border-top:1px solid #333;margin:0 var(--rim);font-size:.9rem;color:var(--link);flex-wrap:wrap}
+.footlinks{gap:24px;flex-wrap:wrap}
+footer .ico{color:var(--lime);animation:sway 4s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-stopped{overflow:clip}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+@media(max-width:1050px){
+:root{--pad:5vw}
+.grid:not(.projects,.facts){grid-template-columns:repeat(2,1fr)}
+.headline{font-size:5.48vw}
+.projects{gap:10px}
+.project{padding:18px}
+.facts{max-width:650px}
+.facts .panel{padding:21px}
+}
+@media(max-width:800px){
+nav,#sound{height:44px}
+#sound{width:44px}
+nav a{padding:10px 16px}
+.projects{grid-template-columns:1fr 1fr}
+.project:last-child{grid-column:span 2}
+.project:last-child .art{max-height:210px}
+.contact{grid-template-columns:1fr;gap:54px}
+}
+@media(max-width:700px),(max-aspect-ratio:4/5){
+:root{--pad:6vw;--rim:6vw}
+header{top:20px}
+.logo{font-size:1.25rem;gap:8px}
+.logo svg{width:32px}
+.logo sup{font-size:.56rem;margin-left:-4px}
+nav a{font-size:.84rem;padding:10px 13px}
+.tools{gap:8px}
+#home{align-items:flex-end;min-height:730px;padding-bottom:max(108px,12svh)}
+#fallback{top:30%;left:53%;width:min(96vw,57svh)}
+.hero{margin:0}
+.headline{font-size:clamp(2rem,min(10vw,6.1svh),4.3rem)}
+.eyebrow{font-size:.7rem;gap:10px;margin-bottom:16px}
+.role{font-size:.875rem;margin:14px 0 22px}
+.hit{inset:9% 0 48%}
+.cta{min-height:50px;font-size:.9rem;padding:0 23px}
+.bottom{bottom:22px}
+.phases{gap:8px}
+#phase{display:none}
+#stages button{width:36px;height:36px}
+#stages .ico{width:20px}
+.cue{font-size:.64rem;letter-spacing:.12em;gap:9px}
+.mouse{width:15px;height:23px}
+.grid.facts{grid-template-columns:1fr}
+.facts .panel{display:flex;align-items:center;justify-content:space-between;padding:18px 22px}
+.section{min-height:auto;padding-block:88px}
+h2{font-size:clamp(2.6rem,9vw,4.4rem);margin-bottom:1.9rem}
+.timeline{padding-left:30px}
+.timeline li:before{left:-29px}
+.skills{gap:26px 6vw}
+}
+@media(max-width:620px){
+.grid,.grid:not(.projects,.facts),.skills{grid-template-columns:1fr}
+.project:last-child{grid-column:auto}
+.project .art{max-height:210px}
+.footlinks{gap:14px}
+footer{font-size:.83rem}
+.tech .ico{margin-bottom:1.35rem}
+}
+@media(max-width:365px){.logo sup{display:none}nav a{padding-inline:9px}.cue{font-size:0}.headline{font-size:9.6vw}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{transition:none!important;animation:none!important;scroll-behavior:auto!important}.hit{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="seed" viewBox="0 0 24 24"><path d="M5 19C0 13 9 5 19 4c2 11-7 20-14 15Zm0 0c2-4 5-7 9-10"/></symbol>
+<symbol id="sprout" viewBox="0 0 24 24"><path d="M12 22v-6C12 10 8 8 2 8q0 9 10 8Zm0-3Q11 3 22 2q0 11-10 11Z"/></symbol>
+<symbol id="bud" viewBox="0 0 24 24"><path d="M12 22v-7M5 6q0 10 7 9Q19 15 19 6q-5 1-7 5Q10 7 5 6Zm3 1 4-5 4 5M12 21q1-4 7-4M12 20l-5-3"/></symbol>
+<symbol id="bloom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M9 7C7 0 17 0 15 7c6-5 11 4 3 5 8 1 3 10-3 5 2 7-8 7-6 0-6 5-11-4-3-5-8-1-3-10 3-5Z"/></symbol>
+</defs></svg>
+<a href="#about" class="skip">Перейти к резюме</a>
+<div id="progress" aria-hidden="true"></div><div id="cursor" aria-hidden="true"></div>
+<div id="scene" aria-hidden="true">
+<svg id="fallback" viewBox="0 0 800 1060" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+<header>
+<a href="#home" class="logo" aria-label="Flora CV, начало страницы">
+<svg width="40" height="40" viewBox="-21 -21 42 42" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+<ellipse id="petal" rx="6.5" ry="19"/><use href="#petal" transform="rotate(30)"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(150)"/>
+</svg>Flora<sup>CV</sup></a>
+<div class="tools"><nav class="ghost" aria-label="Навигация"><a href="#projects" aria-label="Work, проекты" lang="en">Work</a><i></i><a href="#contact" aria-label="Contact, контакты" lang="en">Contact</a></nav>
+<button type="button" class="ghost" id="sound" aria-label="Фоновый звук" title="Фоновый звук" aria-pressed="false"><i></i><i style="--h:13px"></i><i style="--h:20px"></i><i style="--h:11px"></i><i></i></button></div>
+</header>
+<main>
+<section id="home" aria-label="Знакомство">
+<div class="hit" aria-hidden="true"></div>
+<div class="hero">
+<h1 aria-label="[ИМЯ ФАМИЛИЯ] — выращиваю продукты и карьеру как растение">
+<span class="eyebrow"><i class="dot"></i>[ИМЯ ФАМИЛИЯ]</span>
+<span class="headline"><span>Выращиваю</span> <span>продукты и карьеру</span> <em>как растение</em></span>
+</h1>
+<p class="role">[РОЛЬ]</p>
+<a class="cta" href="#experience"><svg class="ico" aria-hidden="true"><use href="#sprout"/></svg>Смотреть опыт</a>
+</div>
+<div class="bottom">
+<a class="cue" href="#about" aria-label="Прокрутить к разделу обо мне" lang="en"><span class="mouse"></span>Scroll Down</a>
+<div class="phases"><span id="phase" aria-live="polite">Цветение</span>
+<div id="stages" role="group" aria-label="Фаза роста цветка" class="ghost">
+<button aria-label="Семя" title="Семя" aria-pressed="false"><svg class="ico"><use href="#seed"/></svg></button>
+<button aria-label="Росток" title="Росток" aria-pressed="false"><svg class="ico"><use href="#sprout"/></svg></button>
+<button aria-label="Бутон" title="Бутон" aria-pressed="false"><svg class="ico"><use href="#bud"/></svg></button>
+<button aria-label="Цветение" title="Цветение" aria-pressed="true"><svg class="ico"><use href="#bloom"/></svg></button>
+</div></div></div>
+</section>
+<section class="section" id="about"><div class="wrap">
+<div class="kicker">Обо мне</div>
+<h2>С чего всё <em>растёт</em></h2>
+<p class="prose">Мне интересно, как данные меняют мир за пределами экрана. В теплице это видно особенно хорошо. Камера замечает, что лист побледнел, а через пару дней уже можно проверить, помогла ли смена освещения.</p>
+<p class="prose">Я собираю такие продукты вместе с инженерами и агрономами. Начинаю с наблюдения, проверяю идею на одном растении и только потом переношу её на всю ферму.</p>
+<div class="grid facts">
+<div class="panel"><strong>[ГОРОД]</strong><span>База</span></div>
+<div class="panel"><strong>[СТАЖ]</strong><span>В профессии</span></div>
+<div class="panel"><strong>AI и AgriTech</strong><span>Фокус</span></div>
+</div></div></section>
+<section class="section" id="technology"><div class="wrap">
+<div class="kicker">Технология</div>
+<h2>AI-аэропоника <em>+</em><br> цифровой двойник</h2>
+<p class="prose">В аэропонике корни висят в воздухе и получают питание из мелких капель раствора. Датчики собирают данные, компьютерное зрение анализирует листья, а цифровой двойник прогнозирует рост. По этому прогнозу система автоматически корректирует спектр светодиодов и подачу питания.</p>
+<div class="grid tech">
+<article class="panel"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M4 4a11 11 0 0 0 0 16M20 4a11 11 0 0 1 0 16"/></svg><h3>IoT-датчики</h3><p>Измеряют влажность и температуру у корней, кислотность и проводимость раствора. Каждое измерение привязано ко времени и секции фермы.</p></article>
+<article class="panel"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M4 12q8-11 16 0-8 11-16 0Z"/><circle cx="12" cy="12" r="2"/></svg><h3>Компьютерное зрение</h3><p>Сравнивает снимки одной розетки. Отмечает изменения цвета и площади листьев, чтобы агроном мог проверить первые признаки стресса.</p></article>
+<article class="panel"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12l9-5m-9 5L3 7m9-5v5"/></svg><h3>Цифровой двойник</h3><p>Объединяет снимки, показания датчиков и историю поливов в модели конкретного растения. После каждого замера обновляет прогноз роста.</p></article>
+<article class="panel"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 20h20M3 16l5-7 5 3 8-9M13 12l8 3m-8-3v8" stroke-dasharray="24 3 3 2"/></svg><h3>Предиктивная аналитика</h3><p>Сравнивает сценарии на ближайшие дни. Показывает, когда прибавка света ускорит рост, а когда вырастет только расход энергии.</p></article>
+<article class="panel"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v5H4zM7 12l-4 7m7-7-1 9m5-9 1 9m2-9 4 7"/></svg><h3>Адаптивный LED-спектр</h3><p>Контроллер меняет яркость и соотношение красного и синего света с учётом стадии развития растения и прогноза модели.</p></article>
+<article class="panel"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 7 5 11 5 15a7 7 0 0 0 14 0c0-4-5-8-7-13Zm-3 13q0 3 3 3"/></svg><h3>Дозирование питания</h3><p>Насосы регулируют состав раствора и интервалы распыления в пределах, заданных агрономом. Следующие замеры показывают результат.</p></article>
+</div></div></section>
+<section class="section" id="skills"><div class="wrap">
+<div class="kicker">Навыки</div><h2>Питательные <em>вещества</em></h2>
+<p class="prose">Мои инструменты на пути от первых данных до работающего продукта.</p>
+<div class="skills" aria-label="Пример самооценки навыков"></div>
+</div></section>
+<section class="section" id="experience"><div class="wrap">
+<div class="kicker">Опыт</div><h2>Фазы <em>роста</em></h2>
+<ol class="timeline">
+<li class="panel"><div class="meta"><span><svg class="ico"><use href="#seed"/></svg>Семя</span>[ПЕРИОД 1]</div><h3>[КОМПАНИЯ 1] · Стажёр</h3><p>Собирал данные с первой стойки. Написал скрипт, который находил пропуски в показаниях и помечал их в журнале замеров.</p></li>
+<li class="panel"><div class="meta"><span><svg class="ico"><use href="#sprout"/></svg>Росток</span>[ПЕРИОД 2]</div><h3>[КОМПАНИЯ 2] · Разработчик</h3><p>Связал контроллеры с панелью фермы. Теперь на одном графике можно было сопоставить полив, влажность и рост листьев.</p></li>
+<li class="panel"><div class="meta"><span><svg class="ico"><use href="#bud"/></svg>Бутон</span>[ПЕРИОД 3]</div><h3>[КОМПАНИЯ 3] · ML-инженер</h3><p>Обучил модель выделять листья на снимках. Вместе с агрономом разобрал случаи, когда блики от ламп искажали оценку площади.</p></li>
+<li class="panel"><div class="meta"><span><svg class="ico"><use href="#bloom"/></svg>Цветение</span>[ПЕРИОД 4]</div><h3>[КОМПАНИЯ 4] · [РОЛЬ]</h3><p>Веду разработку цифрового двойника. Отвечаю за путь от гипотезы о режиме выращивания до проверки на пилотной ферме.</p></li>
+</ol></div></section>
+<section class="section" id="projects"><div class="wrap">
+<div class="kicker">Проекты</div><h2>Из бутона <em>в цветок</em></h2>
+<div class="grid projects">
+<button class="project panel" aria-haspopup="dialog" data-story="На ферме сложно заметить, что одна розетка растёт медленнее соседних. Камера снимает каждую секцию с одного ракурса. Модель отделяет листья от фона, а интерфейс накладывает вчерашний контур на сегодняшний снимок. Агроном видит, какие растения стоит осмотреть первыми."><svg class="art" viewBox="-150 -125 300 250" aria-hidden="true"></svg><h3>Контур листа</h3><span class="label">Python · OpenCV · PyTorch</span><span class="details">О проекте</span></button>
+<button class="project panel" aria-haspopup="dialog" data-story="Изменить спектр сразу на всей стойке рискованно для урожая. В симуляторе можно сравнить два рецепта света на цифровой копии растения. На графике видны прогноз массы, диапазон неопределённости и затраты энергии. Выбранный вариант отправляется на проверку в тестовую секцию."><svg class="art" viewBox="-150 -125 300 250" aria-hidden="true"></svg><h3>Двойник</h3><span class="label">Three.js · FastAPI · PostgreSQL</span><span class="details">О проекте</span></button>
+<button class="project panel" aria-haspopup="dialog" data-story="Оператору важно знать, дошёл ли раствор до корней. Контроллер сопоставляет команды насоса с показаниями расходомера. Если вода не поступила, оператор видит проблемную секцию и историю последних циклов. При потере связи расписание остаётся на устройстве."><svg class="art" viewBox="-150 -125 300 250" aria-hidden="true"></svg><h3>Ритм тумана</h3><span class="label">ESP32 · MQTT · TypeScript</span><span class="details">О проекте</span></button>
+</div></div></section>
+<section class="section" id="contact"><div class="wrap contact">
+<div><div class="kicker">Контакты</div><h2>Посадим <em>семя?</em></h2><p class="prose">Расскажите, что хотите вырастить вместе.</p><a class="email" data-contact="EMAIL">[EMAIL]</a></div>
+<form id="messageForm">
+<label>Имя<input name="name" autocomplete="name" required maxlength="90" pattern=".*\S.*"></label>
+<label>Email<input name="email" autocomplete="email" type="email" required maxlength="254" pattern="[^\s@]+@[^\s@]+\.[^\s@]+"></label>
+<label>Сообщение<textarea name="message" rows="3" required maxlength="4000"></textarea></label>
+<button class="cta" type="submit"><svg class="ico"><use href="#seed"/></svg>Посадить сообщение</button>
+<p id="status" role="status">Деморежим. Данные останутся в браузере.</p>
+</form>
+</div></section>
+</main>
+<footer><span>© <span id="year"></span> [ИМЯ ФАМИЛИЯ]</span>
+<div class="footlinks"><a data-contact="TELEGRAM">Telegram</a><a data-contact="GITHUB">GitHub</a><a data-contact="LINKEDIN">LinkedIn</a><a data-contact="EMAIL">[EMAIL]</a></div>
+<a href="#home" aria-label="К началу страницы"><svg class="ico"><use href="#sprout"/></svg></a>
+</footer>
+<dialog id="case" aria-labelledby="caseTitle" data-lenis-prevent><span class="kicker">Проект</span><h2 id="caseTitle"></h2><p></p><button class="ghost" autofocus>Закрыть</button></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), mix=(a,b,t)=>a+(b-a)*t;
+const motion=matchMedia('(prefers-reduced-motion: reduce)'), portrait=matchMedia('(max-width:700px),(max-aspect-ratio:4/5)');
+const reduced=motion.matches;
+motion.addEventListener('change',()=>location.reload());
+
+// Персонализация. Для социальных сетей вставьте полные HTTPS-ссылки.
+const contacts={EMAIL:'[EMAIL]',TELEGRAM:'[TELEGRAM]',GITHUB:'[GITHUB]',LINKEDIN:'[LINKEDIN]'};
+const ENDPOINT=''; // Адрес обработчика POST с JSON { name, email, message }.
+const RESUME_URL=''; // Например, './resume.pdf' или https://…
+const skills=[['Python',93],['TypeScript',88],['PyTorch',86],['Three.js',82],['OpenCV',91],['WebGL / GLSL',76],['PostgreSQL',84],['FastAPI',87],['IoT / MQTT',89],['Docker',81],['Анализ данных',92],['Продуктовые исследования',78]];
+$('#year').textContent=new Date().getFullYear();
+$$('[data-contact]').forEach(a=>{
+ const key=a.dataset.contact,value=contacts[key];
+ if(value.startsWith('[')){a.textContent=value;return}
+ if(key==='EMAIL'){a.href='mailto:'+value;a.textContent=value}
+ else if(/^https:\/\//.test(value))a.href=value;
+});
+if(RESUME_URL){
+ const a=document.createElement('a');a.textContent='Резюме PDF';a.href=RESUME_URL;
+ a.target='_blank';a.rel='noopener';$('.footlinks').prepend(a);
+}
+$('.skills').innerHTML=skills.map(([name,value])=>`<label class="skill">${name}<span aria-hidden="true">${value}%</span><meter min="0" max="100" value="${value}">${value}%</meter></label>`).join('');
+const form=$('#messageForm'),statusText=$('#status');
+if(ENDPOINT)statusText.textContent='';
+form.addEventListener('input',e=>{e.target.setCustomValidity('');statusText.textContent=ENDPOINT?'':'Деморежим. Данные останутся в браузере.'});
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(form));
+ for(const k in data){
+  data[k]=data[k].trim();
+  if(!data[k]){form.elements[k].setCustomValidity('Введите текст');form.reportValidity();return}
+ }
+ if(!ENDPOINT){statusText.textContent='Сообщение прошло проверку. В деморежиме оно не отправляется.';return}
+ const btn=form.querySelector('button');btn.disabled=true;statusText.textContent='Отправляю…';
+ try{
+  const result=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(15000)});
+  if(!result.ok)throw Error();
+  form.reset();statusText.textContent='Спасибо! Сообщение отправлено.';
+ }catch{statusText.textContent='Не удалось отправить. Попробуйте ещё раз или напишите на почту.'}
+ finally{btn.disabled=false}
+});
+const modal=$('#case');
+$$('.project').forEach((btn,i)=>{
+ const art=btn.querySelector('.art');
+ const path=['M0 64Q-120 12 0-112Q101-14 0 64Z','M-65 0C-45-148 45-148 65 0S-45 148-65 0Z','M-98 5Q-50-123 10-10T98 5Q50 123-10 10T-98 5Z'][i];
+ art.innerHTML=Array.from({length:54},(_,n)=>`<path d="${path}" transform="rotate(${n*[137.5,3.4,3.4][i]}) scale(${.23+.014*n} ${1-.011*n})" fill="none" stroke="${['#c5f78c','#dac9ff','#80eee5'][i]}" stroke-width=".95" opacity=".8"/>`).join('');
+ btn.onclick=()=>{$('#caseTitle').textContent=btn.querySelector('h3').textContent;modal.querySelector('p').textContent=btn.dataset.story;modal.showModal()};
+});
+modal.querySelector('button').onclick=()=>modal.close();
+modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()};
+
+// Тихий аккорд с медленной модуляцией. Включается только по нажатию.
+let audio,volume;
+$('#sound').onclick=async function(){
+ if(!audio){
+  audio=new AudioContext();volume=audio.createGain();volume.gain.value=0;volume.connect(audio.destination);
+  [130.81,196,261.93,329.63,392.6].forEach((hz,i)=>{
+   const tone=audio.createOscillator(),lfo=audio.createOscillator(),amp=audio.createGain(),depth=audio.createGain();
+   tone.frequency.value=hz;amp.gain.value=.032/(1+i*.36);
+   depth.gain.value=amp.gain.value*.77;lfo.frequency.value=.043+i*.016;
+   lfo.connect(depth).connect(amp.gain);tone.connect(amp).connect(volume);tone.start();lfo.start();
+  });
+ }
+ await audio.resume();const on=this.getAttribute('aria-pressed')!=='true';
+ this.setAttribute('aria-pressed',String(on));volume.gain.setTargetAtTime(on?.75:0,audio.currentTime,.25);
+};
+const scene=$('#scene'),fallback=$('#fallback'),hit=$('.hit'),buttons=$$('#stages button');
+let stage=3,live=false,spin=0,down=null,draw=null;
+let seed=731;
+function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
+const list=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+function svgPlant(phase){
+ const petalPath='M0 0 C-46 -53 -164 -184 -114 -271 Q-103 -302 -54 -306 C-15 -310 30 -359 77 -319 C184 -259 105 -108 0 0Z';
+ fallback.innerHTML=`<defs>
+ <linearGradient id="silk" x1="0" y1="1" x2=".24" y2="0"><stop stop-color="#180f45"/><stop offset=".46" stop-color="#6548a2" stop-opacity=".8"/><stop offset=".8" stop-color="#bb9ff5" stop-opacity=".7"/><stop offset="1" stop-color="#f8eeff"/></linearGradient>
+ <linearGradient id="leaf" x2=".8" y2=".2"><stop stop-color="#06100c"/><stop offset=".6" stop-color="#35755d"/><stop offset="1" stop-color="#c1ffd7"/></linearGradient>
+ <radialGradient id="heart"><stop stop-color="#fcffa8"/><stop offset=".4" stop-color="#bdeb57"/><stop offset="1" stop-color="#566c11"/></radialGradient>
+ <g id="silkPetal"><path d="${petalPath}" fill="url(#silk)" stroke="#eee1ff" stroke-width="1.7"/>
+ ${list(46,i=>`<path d="M0 0 Q${(i-23)*7} -197 ${(i-23)*4.5} ${-303+14*Math.cos(i*.12)}" stroke="#f4eaff" stroke-opacity="${.12+(i%4)*.06}" fill="none"/>`)}</g>
+ <g id="blade"><path d="M0 0Q-75 -191-280-211Q-205-52 0 0" fill="url(#leaf)"/>${list(18,i=>`<path d="M0 0Q${-75-7*i} ${-191+7.7*i} -280 -211" stroke="#a1ffd8" stroke-opacity=".28" fill="none"/>`)}</g></defs>
+ ${list(portrait.matches?16:46,i=>`<circle cx="${(i*719)%800}" cy="${(i*359)%910}" r="${.7+i%3*.55}" fill="#f3ffb6" opacity="${.22+.07*(i%9)}"/>`)}
+ ${phase===0?'<ellipse cx="400" cy="370" rx="68" ry="104" fill="url(#heart)" transform="rotate(32 400 370)"/>':`
+ <path d="M388 343C620 601 355 790 475 1100" fill="none" stroke="url(#leaf)" stroke-width="13"/>
+ <use href="#blade" transform="translate(470 718) rotate(-8)"/><use href="#blade" transform="translate(485 610) scale(-.87 .9) rotate(12)"/>
+ ${phase===1?'<use href="#blade" transform="translate(394 350) scale(.7)"/><use href="#blade" transform="translate(394 350) scale(-.62 .8)"/>':`
+ <g transform="translate(390 355) rotate(-17) scale(1 .82)">
+ ${list(16,i=>`<use href="#silkPetal" transform="rotate(${phase===2?i*4-30:i*137.5}) scale(${(phase===2?.54:1)*(1.13-.028*i)} ${1.13-.025*i})" opacity=".91"/>`)}
+ ${phase===3?`<ellipse rx="65" ry="56" fill="url(#heart)"/>${list(138,i=>`<g transform="rotate(${i*137.5})"><path d="M0 0Q15 -16 0 ${-9-i*.63}" stroke="#c6d869" fill="none"/><ellipse cy="${-9-i*.63}" rx="3" ry="5" fill="#edff85"/></g>`)}`:''}</g>`}`}`;
+}
+svgPlant(stage);
+buttons.forEach((b,i)=>b.onclick=()=>{
+ stage=i;buttons.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+ $('#phase').textContent=b.title;
+ if(!live)svgPlant(i);
+});
+const pointer={x:0,y:0,px:0,py:0};
+const cursor=$('#cursor');
+addEventListener('pointermove',e=>{
+ pointer.px=e.clientX;pointer.py=e.clientY;
+ pointer.x=e.clientX/innerWidth*2-1;pointer.y=1-e.clientY/innerHeight*2;
+ if(e.pointerType==='mouse')cursor.style.opacity='.9';
+ if(down!==null){spin+=(e.clientX-down)*.009;down=e.clientX}
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>cursor.style.opacity='0');
+hit.onpointerdown=e=>{hit.setPointerCapture(e.pointerId);down=e.clientX};
+hit.onlostpointercapture=()=>down=null;
+let anchors=[],maxScroll=1,scroll=scrollY,px=0,py=0,mouseX=0,mouseY=0,last=0;
+function measure(){
+ anchors=$$('main section').map(el=>el.offsetTop+el.offsetHeight*.5-innerHeight*.5);
+ anchors[0]=0;maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+}
+measure();new ResizeObserver(measure).observe(document.body);
+function sectionAt(y){
+ let i=0;while(i<anchors.length-1&&y>anchors[i+1])i++;
+ return i+clamp((y-anchors[i])/Math.max(1,(anchors[i+1]??Infinity)-anchors[i]));
+}
+function frame(now){
+ const dt=Math.min(.07,(now-last)/1000);last=now;
+ const k=1-Math.pow(.915,dt*60);
+ scroll=mix(scroll,scrollY,k);
+ px=mix(px,pointer.px,k);py=mix(py,pointer.py,k);
+ mouseX=mix(mouseX,pointer.x,k);mouseY=mix(mouseY,pointer.y,k);
+ cursor.style.transform='translate3d('+px+'px,'+py+'px,0)';
+ $('#progress').style.transform='scaleX('+clamp(scroll/maxScroll)+')';
+ const s=sectionAt(scroll);
+ if(draw)draw(now*.001,dt,k,s);
+ else scene.style.opacity=String(1-.91*clamp(s*1.6));
+ requestAnimationFrame(frame);
+}
+if(!reduced)requestAnimationFrame(frame);
+else {
+ const update=()=>{scene.style.opacity=scrollY>innerHeight*.45?'.08':'1';$('#progress').style.transform='scaleX('+clamp(scrollY/maxScroll)+')'};
+ addEventListener('scroll',update,{passive:true});update();
+}
+function library(src){
+ return new Promise((ok,fail)=>{const script=document.createElement('script');script.onload=ok;script.onerror=fail;script.src='https://cdn.jsdelivr.net/npm/'+src;document.head.append(script)});
+}
+async function animateUI(){
+ await library('gsap@3.12.5/dist/gsap.min.js');
+ await library('gsap@3.12.5/dist/ScrollTrigger.min.js');
+ gsap.registerPlugin(ScrollTrigger);
+ const start=el=>({trigger:el,start:'top 92%',once:true});
+ $$('h2,.headline').filter(h=>!h.closest('dialog')).forEach(h=>{
+  const walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);const nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{const parts=n.data.split(/(\s+)/).map(w=>{
+   if(!w.trim())return w;const el=document.createElement('span');el.className='word';el.textContent=w;return el;
+  });n.replaceWith(...parts)});
+  if(h.getBoundingClientRect().top>innerHeight*.92)
+   gsap.from(h.querySelectorAll('.word'),{opacity:0,y:26,duration:1.05,stagger:.07,ease:'power3.out',scrollTrigger:start(h),clearProps:'all'});
+  else if(h.matches('.headline'))gsap.from(h.querySelectorAll('.word'),{y:14,duration:1,stagger:.05,ease:'power3.out',clearProps:'transform'});
+ });
+ $$('.grid,.timeline').forEach(grid=>{
+  gsap.from(grid.children,{y:32,opacity:0,duration:.85,ease:'power2.out',stagger:.09,scrollTrigger:start(grid),clearProps:'transform,opacity'});
+ });
+ gsap.fromTo('.timeline',{'--growth':0},{'--growth':1,ease:'none',scrollTrigger:{trigger:'.timeline',start:'top 78%',end:'bottom 72%',scrub:.8}});
+ $$('meter').forEach(el=>{
+  const val=el.value;
+  gsap.fromTo(el,{value:0},{value:val,duration:1.5,ease:'power2.out',scrollTrigger:start(el)});
+ });
+ await library('lenis@1.1.20/dist/lenis.min.js');
+ const lenis=new Lenis({lerp:.085,smoothWheel:true});
+ lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));
+ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const target=$(a.hash);if(!target)return;e.preventDefault();
+  lenis.scrollTo(target,{duration:1.55,easing:t=>1-(1-t)**4,onComplete:()=>{
+   if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+   target.tabIndex=-1;target.focus({preventScroll:true});
+  }});
+ }));
+}
+if(!reduced)animateUI().catch(()=>{
+ // Нативный скролл и ссылки продолжают работать без библиотек.
+});
+</script>
+<script type="module">
+async function grow(){
+ const canvas=document.createElement('canvas');
+ const small=()=>innerWidth<=800||matchMedia('(pointer:coarse)').matches;
+ const mobile=small(),gl=canvas.getContext('webgl2',{alpha:false,antialias:!mobile,powerPreference:'high-performance'});
+ if(!gl)return;
+ const T=await import('three');
+ const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+ const renderer=new T.WebGLRenderer({canvas,context:gl,antialias:!mobile});
+ renderer.toneMapping=T.ACESFilmicToneMapping;
+ renderer.outputColorSpace=T.SRGBColorSpace;
+ renderer.toneMappingExposure=.78;
+ const world=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,120);
+ camera.position.z=40;
+ const room=new RoomEnvironment(),pmrem=new T.PMREMGenerator(renderer);
+ const reflection=pmrem.fromScene(room,.025);
+ world.environment=reflection.texture;world.environmentIntensity=.54;
+ room.dispose();pmrem.dispose();
+ const sun=new T.DirectionalLight(0xfffaff,1.12);sun.position.set(-5,7,5);world.add(sun);
+ const rim=new T.DirectionalLight(0xb8caff,1.3);rim.position.set(3,4,-5);world.add(rim);
+ const plant=new T.Group(),head=new T.Group(),crown=new T.Group();
+ world.add(plant);plant.add(head);head.add(crown);
+ const PI=Math.PI,tau=2*PI,V=T.Vector3;
+ const add=(parent,geometry,material)=>{
+  const mesh=new T.Mesh(geometry,material);mesh.frustumCulled=true;parent.add(mesh);return mesh;
+ };
+ const standard=options=>new T.MeshStandardMaterial({metalness:.18,roughness:.36,envMap:reflection.texture,envMapIntensity:.22,...options});
+ // Параметрическая сетка. u идёт поперёк лепестка, v от основания к краю.
+ function surface(cols,rows,point){
+  const pos=[],uv=[],indices=[];
+  for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+   const u=i/cols,v=j/rows;
+   pos.push(...point(u*2-1,v));uv.push(u,v);
+   const p=j*(cols+1)+i;
+   if(i<cols&&j<rows)indices.push(p,p+cols+1,p+1,p+1,p+cols+1,p+cols+2);
+  }
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  geo.setIndex(indices);geo.computeVertexNormals();geo.computeBoundingSphere();return geo;
+ }
+ // Свет в тонкой ткани. Рельеф, жилки и светящаяся кромка в координатах поверхности.
+ function silk(leaf=false){
+  const mat=standard({side:T.DoubleSide,transparent:true,opacity:.88,depthWrite:false,roughness:leaf?.32:.46,
+   emissive:leaf?0x0b2315:0x301160,emissiveIntensity:.32});
+  mat.forceSinglePass=true;
+  mat.onBeforeCompile=shader=>{
+   shader.vertexShader='varying vec2 coord;\n'+shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\ncoord=uv;');
+   shader.fragmentShader='varying vec2 coord;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+    float t=coord.y;
+    float x=coord.x*2.-1.;
+    float u=abs(x);
+    float v=x*(1.0+.12*sin(t*4.))+.024*sin(t*7.+3.*x)+.003*sin(24.*x+5.*t);
+    float a=sin(119.*v+3.*sin(18.*v)+t*5.);
+    float fiber=pow(.5+.5*a,9.);
+    float fine=pow(.5+.5*sin(v*419.+3.*a+sin(23.*t+29.*v)),5.);
+    float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))));
+    float dist=min(1.-u,(1.-t)*2.);
+    float edge=1.-smoothstep(.0,max(.005,fwidth(dist)*1.6),dist);
+    float band=.5+.5*sin(v*15.+t*4.+sin(v*8.));
+    float glow=pow(t,3.);
+    vec3 col=mix(vec3(.016,.002,.07),vec3(.081,.014,.39),smoothstep(.02,.62,t));
+    col=mix(col,vec3(.51,.34,1.18),smoothstep(.44,1.,t+.1*band));
+    col=mix(col,vec3(.69,.75,.98),pow(u,3.)*.52+glow*.23);
+    col=mix(col,vec3(.47,.53,.105),1.-smoothstep(0.,.26,t));
+    col*=.28+.68*band+.25*fiber+.24*fine+.10*grain;
+    diffuseColor=vec4(col,.64+.22*band+.06*fiber+.04*grain);
+    ${leaf?`
+    float rib=exp(-abs(x)*75.);
+    float stripes=pow(.5+.5*sin((x+.1*sin(t*6.))*87.),7.);
+    col=mix(vec3(.009,.032,.026),vec3(.115,.365,.211),t*t);
+    col*=.34+.42*band+.3*stripes+.08*grain+.2*fine+1.6*rib;
+    diffuseColor=vec4(col,.96);
+    `:''}
+   `).replace('#include <emissivemap_fragment>',`
+    float grazing=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.4);
+    vec3 trim=${leaf?'vec3(.36,.86,.54)':'vec3(.85,.76,1.)'};
+    totalEmissiveRadiance=col*${leaf?'.15':'.26'}+trim*(edge*${leaf?'.48':'1.38'}+.17*fiber*glow+grazing*${leaf?'.13':'.58'});
+    diffuseColor.a=min(1.,diffuseColor.a+edge*.35);
+   `);
+  };
+  mat.customProgramCacheKey=()=>leaf?'blade':'silk';return mat;
+ }
+ const gauze=silk(),blade=silk(true),petals=[];
+ function petal(layer,i,count,len,width,angle){
+  const r=rand()*tau,L=len*(.9+rand()*.16),W=width*(.87+rand()*.24);
+  const pivot=new T.Group();pivot.rotation.y=i*tau/count+layer*2.35+rand()*.13;crown.add(pivot);
+  const geo=surface(mobile?22:42,mobile?26:44,(x,t)=>{
+   const w=Math.pow(Math.max(.0001,Math.sin(PI*t*.9)),.55)*(.6+.65*t);
+   const curl=.038*Math.sin(5*x+r+4*t)+.028*Math.sin(x*11+3*t+r)+.008*Math.cos(x*21+r);
+   const edge=.14*Math.sin(x*4+r)+.05*Math.sin(11*x+2*r);
+   return [
+    x*W*w+.085*Math.sin(PI*t)*Math.sin(r),
+    .16*Math.sin(PI*t)+(.23*x*x+.1*x*Math.sin(r))*w+curl*t*t*2.1+.038*Math.sin(7*x+r)*w,
+    .048+L*t+(-.235*x*x+edge*.69)*t*t*t
+   ];
+  });
+  const pet=add(pivot,geo,gauze);
+  const tilt=angle+.22*(rand()-.5);
+  pet.rotation.order='XYZ';pet.rotation.z=.21*Math.sin(r);
+  petals.push({pet,tilt,r,layer,pivot});
+ }
+ [[8,2.18,.92,-.08],[7,1.78,.82,.22],[5,1.34,.59,.395]].forEach(([n,l,w,a],layer)=>{
+  for(let i=0;i<n;i++)petal(layer,i,n,l,w,a);
+ });
+ // Сердцевина и тонкие тычинки объединены в инстансы.
+ const heart=new T.Group();crown.add(heart);
+ const core=add(heart,new T.SphereGeometry(.307,32,20),standard({color:0xafb037,emissive:0x788807}));
+ core.scale.y=.64;core.position.y=.17;
+ const N=mobile?144:296,rod=new T.InstancedMesh(new T.CylinderGeometry(.004,.008,1,5),standard({color:0xb8a447,emissive:0x706311}),N);
+ const tips=new T.InstancedMesh(new T.SphereGeometry(1,8,6),standard({color:0xe9ff88,emissive:0xbde524,emissiveIntensity:1.55}),N);
+ heart.add(rod,tips);
+ const dummy=new T.Object3D(),axis=new V(0,1,0);
+ for(let i=0;i<N;i++){
+  const a=i*2.39996,q=Math.sqrt(i/N),r=.59*q*(.92+rand()*.19);
+  const b=new V(.44*r*Math.sin(a),.13,.44*r*Math.cos(a));
+  const p=new V(r*Math.sin(a),.46-.18*q*q+q**6*(.2+rand()*.35)+rand()*.055,r*Math.cos(a));
+  const dir=p.clone().sub(b);
+  dummy.position.lerpVectors(b,p,.5);dummy.quaternion.setFromUnitVectors(axis,dir.clone().normalize());
+  dummy.scale.set(1,dir.length(),1);dummy.updateMatrix();rod.setMatrixAt(i,dummy.matrix);
+  dummy.position.copy(p);dummy.scale.set(.011+rand()*.013,.023+rand()*.032,.014);
+  dummy.rotateX(rand()*.7);dummy.updateMatrix();tips.setMatrixAt(i,dummy.matrix);
+  tips.setColorAt(i,new T.Color().setHSL(.16+rand()*.1,.9,.42+rand()*.3));
+ }
+ rod.computeBoundingSphere();tips.computeBoundingSphere();
+ const stemColor=standard({color:0x387a55,emissive:0x092b1b,roughness:.56});
+ const stem=add(plant,new T.CylinderGeometry(.034,.063,6,14,64),stemColor);
+ const stemX=y=>.51*Math.sin(-y*1.24)+.155*(-y);
+ const verts=stem.geometry.attributes.position;
+ for(let i=0;i<verts.count;i++){
+  const y=verts.getY(i)-3;
+  verts.setXYZ(i,verts.getX(i)+stemX(y),y,verts.getZ(i)-.07);
+ }
+ stem.geometry.computeVertexNormals();stem.geometry.computeBoundingSphere();
+ const leaves=[];
+ function leaf(y,side,L,W,bend,twist){
+  const geo=surface(mobile?14:28,mobile?32:64,(u,t)=>{
+   const w=Math.pow(Math.sin(PI*t),.79)*W;
+   return [side*(L*t-.15*Math.sin(t*PI)),bend*t+.4*Math.sin(PI*t)+w*(twist*u+.48*Math.abs(u)+.05*Math.sin(u*11+5*t)),w*u+.18*Math.sin(t*4)];
+  });
+  const obj=add(plant,geo,blade);obj.position.set(stemX(y),y,-.07);obj.renderOrder=1;leaves.push(obj);
+ }
+ leaf(-2.39,1,1.69,.41,.92,.6);
+ leaf(-2.86,-1,1.82,.5,.5,-.68);
+ 
+ const kernel=new T.SphereGeometry(1,48,32),grainPos=kernel.attributes.position;
+ for(let i=0;i<grainPos.count;i++){
+  const y=grainPos.getY(i),f=1-.31*y,theta=Math.atan2(grainPos.getZ(i),grainPos.getX(i));
+  const rib=1+.026*Math.sin(13*theta+2*y)+.005*Math.sin(51*theta+7*y);
+  grainPos.setXYZ(i,grainPos.getX(i)*f*rib+.14*y*y,y,grainPos.getZ(i)*f*rib);
+ }
+ kernel.computeVertexNormals();
+ const germ=add(plant,kernel,standard({color:0x85983a,emissive:0x2a370a,roughness:.4}));
+ germ.rotation.z=-.48;
+ // Пыльца, мягкое свечение ядра и ореол. Отдельных источников света у частиц нет.
+ const tex=document.createElement('canvas');tex.width=tex.height=128;
+ const ctx=tex.getContext('2d'),g=ctx.createRadialGradient(64,64,0,64,64,64);
+ g.addColorStop(0,'#fff');g.addColorStop(.12,'#ffffffaa');g.addColorStop(.46,'#ffffff23');g.addColorStop(1,'#ffffff00');
+ ctx.fillStyle=g;ctx.fillRect(0,0,128,128);
+ const ball=new T.CanvasTexture(tex);
+ function halo(parent,r,c,opacity){
+  const s=new T.Sprite(new T.SpriteMaterial({map:ball,color:c,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity}));
+  parent.add(s);s.scale.setScalar(r);return s;
+ }
+ const aura=halo(head,6.1,0x844bff,.21);aura.position.y=-.28;
+ const fire=halo(heart,1.75,0xe6ff68,.18);fire.position.y=.57;fire.renderOrder=40;
+ // Вся пыльца отрисовывается одним вызовом.
+ const motes=[],count=mobile?20:58;
+ const dust=new T.InstancedMesh(new T.PlaneGeometry(1,1),
+  new T.MeshBasicMaterial({map:ball,transparent:true,blending:T.AdditiveBlending,depthWrite:false}),count);
+ dust.renderOrder=42;world.add(dust);
+ for(let i=0;i<count;i++){
+  const radius=.035+rand()**3*.05,color=new T.Color(i%4===0?0xc0adff:0xe1fcac);
+  const x=rand(),y=rand(),z=rand()*5;
+  motes.push({radius,color,x,y,z});
+ }
+ const particleColor=new T.Color(),matrix=new T.Matrix4();
+ let frames=0,elapsed=0,adaptive=false,limit=2;
+ let composer,scale=1,W,H,scrollHeight,compact,originX,originY,ratio,viewW,viewH;
+ let turn=0,opening=1,bodySize=1,flowerSize=1,germSize=0,shift=0;
+ function size(){
+  W=innerWidth;H=innerHeight;compact=portrait.matches;
+  scrollHeight=$('#home').offsetHeight;
+  ratio=Math.min(window.devicePixelRatio, 2, limit);
+  renderer.setPixelRatio(small()?Math.min(ratio,1.45):ratio);
+  renderer.setSize(W,H,false);
+  scale=compact?Math.min(W*.188,scrollHeight*.099,Math.max(58,(scrollHeight-420)*.183)):Math.min(W*.096,H*.158);
+  originX=compact?.506:.736;originY=(compact?.29:.446)*scrollHeight/H;
+  viewW=W/scale;viewH=H/scale;
+  dust.count=small()?20:count;
+  dust.boundingSphere=new T.Sphere(new V(),Math.hypot(viewW,viewH,6));
+  Object.assign(camera,{left:-viewW/2,right:viewW/2,top:viewH/2,bottom:-viewH/2});
+  camera.updateProjectionMatrix();composer?.setSize(W,H);
+ }
+ size();addEventListener('resize',size);
+ const smooth=t=>{t=clamp(t);return t*t*(3-2*t)};
+ const path=(values,s)=>{const i=Math.floor(s);return mix(values[i],values[Math.min(values.length-1,i+1)],smooth(s-i))};
+ function render(time,dt,k,s){
+  const t=stage+(3-stage)*smooth(s*1.68);
+  const a=smooth(t),b=smooth(t-1),c=smooth(t-2);
+  const follow=(v,target)=>mix(v,target,k);
+  opening=follow(opening,c*path([.91,1,.62,.75,.22,1,.46],s));
+  bodySize=follow(bodySize,a);flowerSize=follow(flowerSize,b);
+  germSize=follow(germSize,1-a);shift=follow(shift,spin);
+  const weight=1-smooth(s);
+  const x=path([originX,.78,.85,.86,.84,.59,.22],s);
+  const y=path([originY,.42,.49,.5,.5,.43,.45],s);
+  const zoom=path([1,1.14,1.7,.98,1.14,1.7,1.03],s);
+  const opacity=path(compact?[1,.13,.09,.13,.12,.17,.1]:[1,.76,.13,.32,.49,.19,.15],s);
+  scene.style.opacity=opacity.toFixed(3);
+  plant.position.set((x-.5)*viewW,(.5-y)*viewH-.22*(1-c),0);
+  plant.scale.setScalar(zoom);
+  plant.rotation.y=follow(plant.rotation.y,mouseX*.19+.16*Math.sin(time*.23)+.25*shift);
+  camera.position.x=follow(camera.position.x,mouseX*.135);
+  camera.position.y=follow(camera.position.y,mouseY*.12);
+  head.rotation.order='ZXY';
+  head.rotation.x=follow(head.rotation.x,.155+.875*opening+.105*mouseY+.045*Math.cos(time*.33)+.11*(1-weight));
+  head.rotation.z=follow(head.rotation.z,.38+.065*Math.sin(time*.39)+.07*mouseX);
+  turn+=dt*.052;
+  crown.rotation.y=turn+shift+.72*s;
+  crown.scale.setScalar(Math.max(.001,flowerSize*(.64+.39*opening)));
+  crown.visible=flowerSize>.006;
+  heart.scale.setScalar(.23+.77*opening);aura.material.opacity=.13*flowerSize;
+  stem.visible=bodySize>.005;stem.scale.setScalar(Math.max(.001,bodySize*(.59+.41*flowerSize)));
+  germ.visible=germSize>.005;
+  germ.scale.set(.32*germSize,.53*germSize,.29*germSize);germ.position.y=.14+.06*Math.sin(time);
+  germ.rotation.y=time*.36+shift;
+  leaves.forEach((l,i)=>{
+   l.visible=bodySize>.005;
+   const f=(.59+.41*flowerSize)*bodySize;
+   const bottom=mix(-i*.12,[-2.39,-2.86][i],flowerSize);
+   l.position.set(stemX(bottom)*f,bottom*f,-.07*f);
+   l.scale.setScalar(Math.max(.001,bodySize*(.77+.23*flowerSize)));
+   l.rotation.x=.05*Math.sin(time*.67+i)+.1*mouseY;
+  });
+  for(const {pet,tilt,r,layer,pivot} of petals){
+   pet.rotation.x=-mix(1.47,tilt-.18*(opening-.82),opening)+.025*Math.sin(time*.73+r);
+   pet.scale.x=.43+.57*opening;
+   pet.renderOrder=3+layer*10+4*Math.cos(pivot.rotation.y+crown.rotation.y);
+  }
+  motes.forEach(({radius,color,x,y,z},i)=>{
+   if(i>=dust.count)return;
+   const xx=(x-.5)*viewW+.21*Math.cos(time*.13+z*4),yy=(y-.5)*viewH+.26*Math.sin(time*.19+z*5);
+   const dx=xx-mouseX*viewW*.5,dy=yy-mouseY*viewH*.5;
+   const push=.4/(.45+dx*dx+dy*dy);
+   matrix.makeScale(radius,radius,1).setPosition(xx+dx*push,yy+dy*push,z-1);
+   dust.setMatrixAt(i,matrix);
+   const intensity=(.68+.46*Math.sin(time*.55+i))*(x<.49&&!compact?.44:1);
+   dust.setColorAt(i,particleColor.copy(color).multiplyScalar(intensity));
+  });
+  dust.instanceColor.needsUpdate=dust.instanceMatrix.needsUpdate=true;
+  if(composer&&!small()&&!adaptive)composer.render();else renderer.render(world,camera);
+  // Снижаем нагрузку при устойчиво низкой частоте кадров.
+  if(!document.hidden&&dt>0&&limit>1){
+   frames++;elapsed+=dt;
+   if(elapsed>3.5){
+    if(frames/elapsed<(small()?28:40)){
+     adaptive=true;limit=Math.max(1,Math.min(limit,ratio)-.5);
+     size();
+    }
+    frames=elapsed=0;
+   }
+  }
+ }
+ render(0,0,1,sectionAt(scrollY));scene.append(canvas);live=true;
+ requestAnimationFrame(()=>scene.classList.add('live'));draw=render;
+ canvas.addEventListener('webglcontextlost',e=>{
+  e.preventDefault();draw=null;live=false;scene.classList.remove('live');svgPlant(stage);
+ });
+ canvas.addEventListener('webglcontextrestored',()=>location.reload());
+ // На малых экранах свечение дают спрайты. Полноэкранные проходы выключены.
+ if(!mobile){
+  const post=async()=>{
+   try{
+    const [{EffectComposer},{RenderPass},{UnrealBloomPass},{OutputPass}]=await Promise.all(
+     ['EffectComposer','RenderPass','UnrealBloomPass','OutputPass'].map(name=>import('three/addons/postprocessing/'+name+'.js')));
+    if(!live||small()||adaptive)return;
+    const fx=new EffectComposer(renderer);fx.addPass(new RenderPass(world,camera));
+    fx.addPass(new UnrealBloomPass(new T.Vector2(W,H),.25,.4,.7));
+    fx.addPass(new OutputPass());composer=fx;
+   }catch{/* Остаётся свечение спрайтов. */}
+  };
+  if('requestIdleCallback' in window)requestIdleCallback(post,{timeout:2400});else setTimeout(post,1400);
+ }
+}
+if(!reduced)grow().catch(()=>{scene.classList.remove('live');draw=null;live=false;svgPlant(stage)});
+</script>
+</body>
+</html>
